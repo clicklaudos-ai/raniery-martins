@@ -709,7 +709,7 @@ export default function Home() {
           <span className="sr-only">Twitter</span>
         </motion.a>
         <motion.a
-          href="https://api.whatsapp.com/send?phone=5598985564099&text=Descubra%20a%20solução%20definitiva%20para%20transformar%20sua%20campanha%20eleitoral%20em%20uma%20trajetória%20de%20sucesso%20absoluto."
+          href="https://api.whatsapp.com/send?phone=5598985564099&text=Ola%20gostaria%20de%20conhecer%20seus%20servi%C3%A7os"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.1, y: -5 }}
