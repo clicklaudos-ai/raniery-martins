@@ -201,7 +201,7 @@ export default function Home() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto"
           >
-            Criando aplicações web bonitas, performáticas e amigáveis
+            Product Owner, liderando a entrega de soluções digitais para saúde com foco em eficiência, compliance e experiência do usuário
           </motion.p>
         </motion.div>
 
@@ -269,7 +269,7 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-xl text-muted-foreground leading-relaxed"
               >
-                Desenvolvedor Front-end com 2+ anos de experiência no mercado, atualmente COO do branding de tecnologia RA1Z.org Formando em Análise e Desenvolvimento de Sistemas, estudo programação desde os 16 anos e hoje me especializo em desenvolvimento web com tecnologias modernas. Minha paixão por criar interfaces interativas e centradas no usuário me impulsiona a entregar soluções escaláveis e de alto impacto.
+                Product Owner na ClickLaudos com experiência em planejamento e entrega de produtos digitais de laudos médicos. Atuando com visão estratégica, priorização de backlog e definição de requisitos, conecto times de engenharia, UX e negócios para soluções que impactam positivamente a jornada clínica. Formado em Análise e Desenvolvimento de Sistemas e com background em tecnologia, foco em entregar resultados mensuráveis e aderentes ao compliance do setor de saúde.
               </motion.p>
               <motion.div
                 variants={staggerContainer}
@@ -282,9 +282,9 @@ export default function Home() {
                   className="p-6 rounded-xl bg-card"
                 >
                   <Code2 className="w-8 h-8 mb-4 text-primary" />
-                  <h3 className="text-xl font-semibold mb-2">Desenvolvimento Frontend</h3>
+                  <h3 className="text-xl font-semibold mb-2">Gestão de Produto</h3>
                   <p className="text-muted-foreground">
-                    Criando interfaces bonitas e responsivas com frameworks modernos
+                    Direção de roadmap e priorização de backlog para soluções de saúde digital
                   </p>
                 </motion.div>
                 <motion.div
@@ -292,9 +292,9 @@ export default function Home() {
                   className="p-6 rounded-xl bg-card"
                 >
                   <Globe className="w-8 h-8 mb-4 text-primary" />
-                  <h3 className="text-xl font-semibold mb-2">Sistemas Backend</h3>
+                  <h3 className="text-xl font-semibold mb-2">Inovação e Compliance</h3>
                   <p className="text-muted-foreground">
-                    Construindo Sistemas robustos e arquiteturas escaláveis
+                    Alinhamento de produto às normas regulatórias e melhores práticas de mercado
                   </p>
                 </motion.div>
               </motion.div>
@@ -650,7 +650,7 @@ export default function Home() {
               Vamos criar algo incrível juntos.
             </motion.p>
             <motion.a
-              href="https://api.whatsapp.com/send?phone=5598985564099&text=Descubra%20a%20solução%20definitiva%20para%20transformar%20sua%20campanha%20eleitoral%20em%20uma%20trajetória%20de%20sucesso%20absoluto."
+              href="https://api.whatsapp.com/send?phone=5598985564099"
               className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:opacity-90 transition-all hover:scale-105"
               whileHover={{
                 scale: 1.05,
@@ -722,3 +722,130 @@ export default function Home() {
     </div>
   );
 }
+"asdaasd"
+"asdaasd""asdaasd""asdaasd"
+
+"asdaasd"
+"asdaasd"
+"asdaasd"
+"asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd""asdaasd"
+"asdaasd"
+"asdaasd"
