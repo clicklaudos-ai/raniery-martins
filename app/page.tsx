@@ -699,7 +699,7 @@ export default function Home() {
           <span className="sr-only">Instagram</span>
         </motion.a>
         <motion.a
-          href="https://twitter.com/yourusername"
+          href="##"
           target="_blank"
           rel="noopener noreferrer"
           whileHover={{ scale: 1.1, y: -5 }}
