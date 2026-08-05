@@ -183,7 +183,7 @@ export default function Home() {
           >
             Conheça{" "}
             <span className="inline-block">
-              <span 
+              <span
                 className="text-transparent bg-clip-text"
                 style={{
                   backgroundImage: "linear-gradient(to right, #3B82F6, #8B5CF6, #EC4899)",
@@ -191,7 +191,7 @@ export default function Home() {
                   animation: "gradient 8s linear infinite"
                 }}
               >
-                Raniery Martins
+                teste
               </span>
             </span>
           </motion.h1>
@@ -324,8 +324,8 @@ export default function Home() {
               <motion.img
                 src="/profile.jpg"
                 alt="Profile"
-                width={80}  
-                height={80} 
+                width={80}
+                height={80}
                 className="rounded-full object-cover w-full h-full"
                 initial={{ scale: 1.2 }}
                 whileHover={{ scale: 1.1 }}
@@ -345,7 +345,7 @@ export default function Home() {
         >
           Projetos em Destaque
         </motion.h2>
-        
+
         {projects.map((project, index) => (
           <motion.div
             key={project.title}
@@ -380,9 +380,8 @@ export default function Home() {
             </motion.div>
 
             <div className="max-w-7xl mx-auto px-4 w-full">
-              <div className={`flex flex-col ${
-                index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
-              } gap-16 items-center`}>
+              <div className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                } gap-16 items-center`}>
                 <motion.div
                   className="w-full lg:w-1/2 space-y-8"
                   initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
@@ -507,7 +506,7 @@ export default function Home() {
             }}
           />
         </motion.div>
-        
+
         <div className="max-w-7xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -558,7 +557,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
-                
+
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
@@ -578,9 +577,9 @@ export default function Home() {
                       )}
                     </motion.button>
                   </div>
-                  
+
                   <p className="text-muted-foreground mb-4">{podcast.description}</p>
-                  
+
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-muted-foreground">{podcast.date}</span>
                     <motion.a
@@ -625,7 +624,7 @@ export default function Home() {
             }}
           />
         </motion.div>
-        
+
         <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
