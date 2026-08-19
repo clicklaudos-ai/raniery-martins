@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { Renderer, Program, Mesh, Triangle } from 'ogl';
-import 'components\topography.css';
+"use client";
 
-export type ColorMode = 'elevation' | 'uniform' | 'alternating';
+import React, { useEffect, useRef } from "react";
+import { Renderer, Program, Mesh, Triangle } from "ogl";
+
+export type ColorMode = "elevation" | "uniform" | "alternating";
 
 export interface TopographyProps {
   lowColor?: string;
@@ -36,8 +37,8 @@ const hexToRgb = (hex: string): [number, number, number] => {
 };
 
 const colorModeToFloat = (mode: ColorMode): number => {
-  if (mode === 'uniform') return 1.0;
-  if (mode === 'alternating') return 2.0;
+  if (mode === "uniform") return 1.0;
+  if (mode === "alternating") return 2.0;
   return 0.0;
 };
 
@@ -181,9 +182,9 @@ const CTRL_INDICES = [
 ];
 
 const Topography: React.FC<TopographyProps> = ({
-  lowColor = '#5227FF',
-  midColor = '#FF9FFC',
-  highColor = '#FFFFFF',
+  lowColor = "#5227FF",
+  midColor = "#FF9FFC",
+  highColor = "#FFFFFF",
   speed = 0.35,
   morphAmount = 3.0,
   morphSpeed = 0.05,
@@ -192,7 +193,7 @@ const Topography: React.FC<TopographyProps> = ({
   scale = 1.0,
   pixelSize = 1.0,
   glow = 0.5,
-  colorMode = 'elevation',
+  colorMode = "elevation",
   contrast = 3.0,
   brightness = 1.0,
   fillBands = false,
@@ -202,7 +203,7 @@ const Topography: React.FC<TopographyProps> = ({
   mouseInteraction = true,
   mouseRadius = 0.3,
   mouseStrength = 0.4,
-  className = ''
+  className = ""
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -221,9 +222,9 @@ const Topography: React.FC<TopographyProps> = ({
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     const canvas = gl.canvas as HTMLCanvasElement;
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    canvas.style.display = 'block';
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.display = "block";
     container.appendChild(canvas);
 
     const geometry = new Triangle(gl);
@@ -295,8 +296,8 @@ const Topography: React.FC<TopographyProps> = ({
     const onMouseLeave = () => {
       mouseActiveTarget = 0;
     };
-    canvas.addEventListener('mousemove', onMouseMove);
-    canvas.addEventListener('mouseleave', onMouseLeave);
+    canvas.addEventListener("mousemove", onMouseMove);
+    canvas.addEventListener("mouseleave", onMouseLeave);
 
     const ctrlArrays = [
       program.uniforms.uCtrlA.value as Float32Array,
@@ -363,7 +364,7 @@ const Topography: React.FC<TopographyProps> = ({
       isPageVisible = !document.hidden;
       isPageVisible ? tryStart() : tryStop();
     };
-    document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener("visibilitychange", onVisibility);
 
     tryStart();
 
@@ -371,14 +372,14 @@ const Topography: React.FC<TopographyProps> = ({
       tryStop();
       ro.disconnect();
       io.disconnect();
-      document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('mousemove', onMouseMove);
-      canvas.removeEventListener('mouseleave', onMouseLeave);
+      document.removeEventListener("visibilitychange", onVisibility);
+      canvas.removeEventListener("mousemove", onMouseMove);
+      canvas.removeEventListener("mouseleave", onMouseLeave);
       ctxMap.delete(container);
       try {
         container.removeChild(canvas);
       } catch { }
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
 
@@ -435,7 +436,7 @@ const Topography: React.FC<TopographyProps> = ({
     mouseStrength
   ]);
 
-  return <div ref={containerRef} className={`topography-container ${className}`.trim()} />;
+  return <div ref={containerRef} className={`relative h-full w-full overflow-hidden ${className}`.trim()} />;
 };
 
 export default Topography;
