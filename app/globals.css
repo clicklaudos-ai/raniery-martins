@@ -112,17 +112,20 @@
     box-shadow: none;
   }
 
-  /* Nome gigante do hero: uma palavra por linha no celular, uma linha só no desktop */
+  /* Nome do hero: negrito comum no celular, gigante a partir de lg */
   .hero-name {
-    @apply font-display font-extrabold lowercase;
-    font-size: clamp(4rem, 21vw, 9rem);
-    line-height: 0.95;
-    letter-spacing: -0.08em;
+    @apply font-bold lowercase;
+    font-size: clamp(2rem, 10.5vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   @media (min-width: 1024px) {
     .hero-name {
+      @apply font-display font-extrabold;
       font-size: clamp(6rem, 10.5vw, 11rem);
+      line-height: 0.95;
+      letter-spacing: -0.08em;
     }
   }
 }

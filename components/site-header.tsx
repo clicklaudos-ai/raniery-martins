@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu } from "lucide-react";
+import { Github, Instagram, Linkedin, Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { navLinks } from "@/lib/data";
+import { navLinks, socialLinks } from "@/lib/data";
+
+const socialIcons = {
+  GitHub: Github,
+  Instagram: Instagram,
+  LinkedIn: Linkedin,
+};
 
 // Altura fixa de 4rem (h-16); as seções usam scroll-mt-16 para as âncoras
 export function SiteHeader() {
@@ -31,10 +37,30 @@ export function SiteHeader() {
       <div className="max-w-6xl mx-auto flex h-16 items-center justify-between px-4">
         <a
           href="#inicio"
-          className="inline-flex min-h-[2.75rem] items-center text-lg font-bold lowercase tracking-tight"
+          className="hidden lg:inline-flex min-h-[2.75rem] items-center text-lg font-bold lowercase tracking-tight"
         >
           Raniery Martins
         </a>
+
+        {/* no celular as redes sociais ocupam o lugar do nome */}
+        <ul className="-ml-2 flex items-center lg:hidden">
+          {socialLinks.map((link) => {
+            const Icon = socialIcons[link.label as keyof typeof socialIcons];
+            return (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${link.label} de Raniery Martins (abre em nova aba)`}
+                  className="inline-flex h-11 w-11 items-center justify-center"
+                >
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="flex items-center gap-2">
           <nav aria-label="Principal" className="hidden lg:flex items-center gap-1 mr-2">

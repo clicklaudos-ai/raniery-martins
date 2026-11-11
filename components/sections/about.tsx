@@ -7,15 +7,16 @@ export function About() {
     <section id="sobre" className="relative z-10 scroll-mt-16 py-12 md:py-16">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <Reveal className="order-first lg:order-last">
+          {/* no celular a foto já aparece no hero */}
+          <Reveal className="hidden lg:block lg:order-last">
             <div className="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-sm rounded-full overflow-hidden border-2 border-foreground">
               <Image
                 src="/images/opt/profile-768.webp"
                 alt="Foto de Raniery Martins"
                 fill
-                sizes="(min-width: 640px) 24rem, 16rem"
+                sizes="(min-width: 1024px) 24rem, 1px"
                 className="object-cover"
-                priority
+                loading="lazy"
               />
             </div>
           </Reveal>
