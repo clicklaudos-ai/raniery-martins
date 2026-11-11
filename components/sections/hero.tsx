@@ -1,56 +1,55 @@
-import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
-import { ParticlesBackground } from "@/components/particles-background";
+import { Briefcase, CircleUserRound, Mail, Mic, Workflow } from "lucide-react";
+import { navLinks } from "@/lib/data";
+
+const navIcons = {
+  "#sobre": CircleUserRound,
+  "#atuacao": Briefcase,
+  "#como-trabalho": Workflow,
+  "#podcasts": Mic,
+  "#contato": Mail,
+};
 
 export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden px-4 pt-16 pb-20"
+      className="relative min-h-screen min-h-[100svh] flex items-center justify-center px-4 pt-24 pb-16"
     >
-      <ParticlesBackground />
-      <div className="relative z-10 text-center space-y-6">
-        <h1 className="font-bold">
-          <span className="block text-5xl sm:text-6xl md:text-7xl">Raniery Martins</span>
+      <div className="w-full text-center">
+        <h1>
+          <span className="hero-name block">
+            <span className="block lg:inline">Raniery</span>{" "}
+            <span className="block lg:inline">Martins</span>
+          </span>
           <span className="sr-only"> — </span>
-          <span
-            className="mt-3 block pb-1 text-2xl sm:text-3xl md:text-4xl text-transparent bg-clip-text"
-            style={{
-              backgroundImage: "linear-gradient(to right, #3B82F6, #8B5CF6, #EC4899)",
-              backgroundSize: "200% auto",
-              animation: "gradient 8s linear infinite"
-            }}
-          >
+          <span className="mt-5 block text-xl sm:text-2xl md:text-[2.2rem] md:leading-tight font-semibold lowercase">
             Product Owner em saúde digital
           </span>
         </h1>
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+        <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
           Transformo dores de operação de clínicas e hospitais em produto entregue: do discovery ao PRD, do backlog à validação em produção.
         </p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <a
-            href="#atuacao"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
-          >
-            Ver minha atuação
-            <ArrowRight className="w-5 h-5" aria-hidden="true" />
-          </a>
-          <a
-            href="#contato"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 border border-border bg-background/60 backdrop-blur-sm rounded-full font-semibold hover:bg-primary/10 transition-colors"
-          >
-            <MessageCircle className="w-5 h-5" aria-hidden="true" />
-            Falar comigo
-          </a>
-        </div>
-      </div>
 
-      <a
-        href="#sobre"
-        aria-label="Rolar para a seção Sobre"
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground motion-safe:animate-bounce"
-      >
-        <ChevronDown className="w-8 h-8" aria-hidden="true" />
-      </a>
+        {/* caixa de navegação: o atalho principal da primeira tela */}
+        <nav
+          aria-label="Seções"
+          className="card-hard mx-auto mt-12 grid w-full max-w-xs grid-cols-1 p-2 sm:flex sm:w-fit sm:max-w-none sm:flex-wrap sm:justify-center sm:px-4"
+        >
+          {navLinks.map((link) => {
+            const Icon = navIcons[link.href as keyof typeof navIcons];
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[2.75rem] items-center gap-2 px-3 lowercase underline-offset-4 hover:underline"
+              >
+                <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
     </section>
   );
 }

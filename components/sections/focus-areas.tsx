@@ -12,10 +12,10 @@ const areaIcons = {
 export function FocusAreas() {
   return (
     <section id="atuacao" className="relative z-10 scroll-mt-16 py-12 md:py-16">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <Reveal className="text-center mb-10 md:mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">No que tenho trabalhado</h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+          <h2 className="text-3xl md:text-5xl font-bold lowercase mb-4">No que tenho trabalhado</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             As frentes do meu dia a dia como Product Owner na ClickLaudos.
           </p>
         </Reveal>
@@ -25,8 +25,8 @@ export function FocusAreas() {
             const Icon = areaIcons[area.icon];
             return (
               <Reveal key={area.title} className="h-full">
-                <div className="h-full rounded-xl border border-border bg-card p-6">
-                  <Icon className="w-8 h-8 mb-4 text-primary" aria-hidden="true" />
+                <div className="card-hard h-full p-6">
+                  <Icon className="w-8 h-8 mb-4" aria-hidden="true" />
                   <h3 className="text-lg font-semibold mb-2">{area.title}</h3>
                   <p className="text-muted-foreground">{area.description}</p>
                 </div>

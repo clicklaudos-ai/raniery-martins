@@ -1,10 +1,20 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Montserrat, Poppins } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 import { revealScript } from '@/components/reveal';
 
-const inter = Inter({ subsets: ['latin'] });
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-poppins',
+});
+// só para o nome gigante do hero
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['800'],
+  variable: '--font-montserrat',
+});
 
 const siteUrl = 'https://ranierymartins.vercel.app';
 const title = 'Raniery Martins — Product Owner em saúde digital';
@@ -51,8 +61,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body className={`${poppins.variable} ${montserrat.variable} font-sans`}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
         </ThemeProvider>
       </body>

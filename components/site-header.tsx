@@ -25,15 +25,13 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b transition-colors",
-        scrolled
-          ? "border-border bg-background/80 backdrop-blur"
-          : "border-transparent bg-transparent"
+        scrolled ? "border-border bg-background" : "border-transparent bg-transparent"
       )}
     >
-      <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4">
+      <div className="max-w-6xl mx-auto flex h-16 items-center justify-between px-4">
         <a
           href="#inicio"
-          className="inline-flex min-h-[2.75rem] items-center text-lg font-bold tracking-tight"
+          className="inline-flex min-h-[2.75rem] items-center text-lg font-bold lowercase tracking-tight"
         >
           Raniery Martins
         </a>
@@ -44,7 +42,7 @@ export function SiteHeader() {
               <a
                 key={link.href}
                 href={link.href}
-                className="inline-flex min-h-[2.75rem] items-center px-4 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors"
+                className="inline-flex min-h-[2.75rem] items-center px-3 text-sm font-medium lowercase underline-offset-4 hover:underline"
               >
                 {link.label}
               </a>
@@ -56,19 +54,19 @@ export function SiteHeader() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               aria-label="Abrir menu"
-              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center border-2 border-foreground bg-background"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </SheetTrigger>
             <SheetContent side="right" aria-describedby={undefined}>
-              <SheetTitle>Menu</SheetTitle>
+              <SheetTitle className="lowercase">Menu</SheetTitle>
               <nav aria-label="Principal (celular)" className="mt-6 flex flex-col gap-1">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="px-4 py-3 rounded-lg text-lg font-medium hover:bg-primary/10 transition-colors"
+                    className="px-4 py-3 text-lg font-medium lowercase underline-offset-4 hover:underline"
                   >
                     {link.label}
                   </a>

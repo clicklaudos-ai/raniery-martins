@@ -2,60 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Visual monocromático: fundo liso, bordas pretas de 1px, cantos retos e sombra dura
+   deslocada (.card-hard / .btn-hard). No tema escuro as cores se invertem. */
 @layer base {
   * {
     @apply border-border;
   }
 
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 0 0% 97%;
+    --foreground: 0 0% 0%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 38%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 28%;
+    --accent: 0 0% 92%;
+    --accent-foreground: 0 0% 0%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --radius: 0rem;
   }
 
   .dark {
-    --background: 0 0% 0%;
+    --background: 0 0% 5%;
     --foreground: 0 0% 100%;
-    --card: 0 0% 3%;
+    --card: 0 0% 9%;
     --card-foreground: 0 0% 100%;
-    --popover: 0 0% 0%;
+    --popover: 0 0% 9%;
     --popover-foreground: 0 0% 100%;
     --primary: 0 0% 100%;
     --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 5%;
+    --secondary: 0 0% 14%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 5%;
-    --muted-foreground: 0 0% 70%;
-    --accent: 0 0% 5%;
+    --muted: 0 0% 11%;
+    --muted-foreground: 0 0% 76%;
+    --accent: 0 0% 14%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 0 0% 80%;
+    --border: 0 0% 100%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 100%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
   body {
     @apply bg-background text-foreground;
   }
@@ -70,8 +70,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid #8B5CF6;
-    outline-offset: 2px;
+    outline: 3px solid hsl(var(--foreground));
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -85,6 +85,44 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .card-hard {
+    @apply border border-border bg-card;
+    box-shadow: 5px 5px 0 hsl(var(--foreground));
+  }
+
+  .btn-hard {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 border border-border bg-card px-6 py-3 font-medium text-foreground;
+    box-shadow: 4px 4px 0 hsl(var(--foreground));
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+  }
+
+  /* o botão "afunda" na direção da sombra */
+  .btn-hard:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 hsl(var(--foreground));
+  }
+
+  .btn-hard:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  /* Nome gigante do hero: uma palavra por linha no celular, uma linha só no desktop */
+  .hero-name {
+    @apply font-display font-extrabold lowercase;
+    font-size: clamp(4rem, 21vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.08em;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-name {
+      font-size: clamp(6rem, 10.5vw, 11rem);
     }
   }
 }
@@ -106,17 +144,5 @@
     opacity: 1;
     transform: none;
     transition: none;
-  }
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
   }
 }

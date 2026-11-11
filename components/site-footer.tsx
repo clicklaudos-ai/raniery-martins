@@ -9,9 +9,9 @@ const socialIcons = {
 
 export function SiteFooter() {
   return (
-    <footer className="relative z-10 border-t border-border bg-secondary py-8">
-      <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} Raniery Martins</p>
+    <footer className="relative z-10 border-t border-border py-8">
+      <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+        <p className="lowercase">© {new Date().getFullYear()} Raniery Martins</p>
         <ul className="flex items-center gap-2">
           {socialLinks.map((link) => {
             const Icon = socialIcons[link.label as keyof typeof socialIcons];
@@ -22,7 +22,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${link.label} de Raniery Martins (abre em nova aba)`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground hover:bg-primary/10 transition-colors"
+                  className="inline-flex h-11 w-11 items-center justify-center text-foreground hover:bg-foreground hover:text-background transition-colors"
                 >
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </a>
@@ -32,7 +32,7 @@ export function SiteFooter() {
         </ul>
         <a
           href="#inicio"
-          className="inline-flex min-h-[2.75rem] items-center px-2 hover:text-foreground transition-colors"
+          className="inline-flex min-h-[2.75rem] items-center px-2 lowercase underline-offset-4 hover:underline"
         >
           Voltar ao topo
         </a>

@@ -9,14 +9,14 @@ function ProjectImage({ project, sizes }: { project: Project; sizes: string }) {
 
   return (
     // área de proporção fixa para alinhar os cards; a imagem aparece inteira, sem recorte
-    <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-muted p-3">
-      <div className="w-full overflow-hidden rounded-md border border-border bg-background">
+    <div className="flex aspect-[4/3] items-center justify-center border border-border bg-muted p-3">
+      <div className="w-full overflow-hidden border border-border bg-background">
         {project.framed && (
           // moldura de navegador para os prints de tela
           <div className="flex items-center gap-1.5 border-b border-border px-3 py-2" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
-            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
-            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/40" />
+            <span className="h-2.5 w-2.5 rounded-full border border-foreground" />
+            <span className="h-2.5 w-2.5 rounded-full border border-foreground" />
+            <span className="h-2.5 w-2.5 rounded-full border border-foreground" />
           </div>
         )}
         <ResponsiveImage image={project.image} sizes={sizes} />
@@ -29,7 +29,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
   return (
     <article
       className={cn(
-        "flex h-full flex-col gap-5 rounded-xl border border-border bg-card p-5",
+        "card-hard flex h-full flex-col gap-5 p-5",
         featured && project.image && "lg:flex-row lg:items-center lg:gap-8"
       )}
     >
@@ -47,17 +47,14 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
       )}
 
       <div className="flex flex-1 flex-col gap-4">
-        <h3 className={cn("font-bold", featured ? "text-xl md:text-2xl" : "text-lg")}>
+        <h3 className={cn("font-semibold", featured ? "text-xl md:text-2xl" : "text-lg")}>
           {project.title}
         </h3>
         <p className="text-muted-foreground">{project.description}</p>
 
         <ul className="flex flex-wrap gap-2" aria-label="Tecnologias">
           {project.tags.map((tag) => (
-            <li
-              key={tag}
-              className="px-3 py-1 bg-secondary border border-border text-secondary-foreground rounded-full text-sm font-medium"
-            >
+            <li key={tag} className="border border-border px-2.5 py-0.5 text-sm">
               {tag}
             </li>
           ))}
@@ -68,7 +65,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto inline-flex min-h-[2.75rem] items-center gap-2 self-start rounded-full border border-border px-5 font-semibold hover:bg-primary/10 transition-colors"
+            className="btn-hard mt-auto self-start !px-4 !py-2 lowercase"
           >
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
             Ver ao vivo
@@ -85,20 +82,20 @@ export function Projects() {
 
   return (
     <section id="projetos" className="relative z-10 scroll-mt-16 py-12 md:py-16">
-      <div className="max-w-7xl mx-auto px-4">
+      <div className="max-w-6xl mx-auto px-4">
         <Reveal className="text-center mb-10 md:mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Projetos que construí</h2>
+          <h2 className="text-3xl md:text-5xl font-bold lowercase mb-4">Projetos que construí</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Venho de desenvolvimento e ainda construo ferramentas quando o problema pede.
           </p>
         </Reveal>
 
-        <div className="space-y-6">
+        <div className="space-y-8">
           <Reveal>
             <ProjectCard project={featured} featured />
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {others.map((project) => (
               <Reveal key={project.title} className="h-full">
                 <ProjectCard project={project} />
