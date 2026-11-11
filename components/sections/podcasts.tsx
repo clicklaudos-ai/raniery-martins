@@ -9,7 +9,7 @@ export function Podcasts() {
       <div className="max-w-7xl mx-auto px-4">
         <Reveal className="text-center mb-10 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 inline-flex items-center gap-3">
-            <Mic className="w-8 h-8 shrink-0" />
+            <Mic className="hidden sm:block w-8 h-8 shrink-0" aria-hidden="true" />
             Participações em Podcasts
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
@@ -34,7 +34,7 @@ export function Podcasts() {
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition-colors">
                     <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-black">
-                      <Play className="w-6 h-6 translate-x-0.5" fill="currentColor" />
+                      <Play className="w-6 h-6 translate-x-0.5" fill="currentColor" aria-hidden="true" />
                     </span>
                   </div>
                 </div>
@@ -50,6 +50,7 @@ export function Podcasts() {
                     )}
                     <span className="text-sm font-medium group-hover:underline">
                       Assistir no YouTube
+                      <span className="sr-only"> (abre em nova aba)</span>
                     </span>
                   </div>
                 </div>
