@@ -8,7 +8,7 @@ export default function HomePage() {
         <Topography />
       </div>
       <div className="relative z-10">
-        <DepthText text="Teste" />
+        <DepthText text="Raniery" />
       </div>
     </div>
   );

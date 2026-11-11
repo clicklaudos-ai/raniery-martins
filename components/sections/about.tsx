@@ -1,0 +1,55 @@
+import Image from "next/image";
+import { ShieldCheck, Target } from "lucide-react";
+import { Reveal } from "@/components/reveal";
+
+export function About() {
+  return (
+    <section id="sobre" className="relative z-10 scroll-mt-16 py-20 md:py-28">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <Reveal className="order-first lg:order-last">
+            <div className="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-sm rounded-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 p-1">
+              <div className="relative h-full w-full rounded-full overflow-hidden">
+                <Image
+                  src="/profile.jpg"
+                  alt="Foto de Raniery Martins"
+                  fill
+                  sizes="(min-width: 640px) 24rem, 16rem"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="space-y-8">
+            <Reveal>
+              <h2 className="text-3xl md:text-5xl font-bold">Sobre Mim</h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
+                Product Owner na ClickLaudos com experiência em planejamento e entrega de produtos digitais de laudos médicos. Atuando com visão estratégica, priorização de backlog e definição de requisitos, conecto times de engenharia, UX e negócios para soluções que impactam positivamente a jornada clínica. Formado em Análise e Desenvolvimento de Sistemas e com background em tecnologia, foco em entregar resultados mensuráveis e aderentes ao compliance do setor de saúde.
+              </p>
+            </Reveal>
+            <Reveal delay={0.2} className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="p-6 rounded-xl bg-card border border-border">
+                <Target className="w-8 h-8 mb-4 text-primary" />
+                <h3 className="text-xl font-semibold mb-2">Gestão de Produto</h3>
+                <p className="text-muted-foreground">
+                  Direção de roadmap e priorização de backlog para soluções de saúde digital
+                </p>
+              </div>
+              <div className="p-6 rounded-xl bg-card border border-border">
+                <ShieldCheck className="w-8 h-8 mb-4 text-primary" />
+                <h3 className="text-xl font-semibold mb-2">Inovação e Compliance</h3>
+                <p className="text-muted-foreground">
+                  Alinhamento de produto às normas regulatórias e melhores práticas de mercado
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

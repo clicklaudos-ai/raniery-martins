@@ -61,19 +61,31 @@
   }
 
   /* Add smooth transition for theme changes */
-  :root {
-    --transition-duration: 0.7s;
+  body {
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
   }
 
-  body,
-  body * {
-    transition: background-color var(--transition-duration) ease-in-out,
-                border-color var(--transition-duration) ease-in-out,
-                color var(--transition-duration) ease-in-out,
-                fill var(--transition-duration) ease-in-out,
-                stroke var(--transition-duration) ease-in-out,
-                opacity var(--transition-duration) ease-in-out,
-                box-shadow var(--transition-duration) ease-in-out;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
