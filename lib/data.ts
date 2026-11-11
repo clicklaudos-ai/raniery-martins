@@ -3,14 +3,10 @@ import type { ResponsiveImageSource } from "@/components/responsive-image";
 // Todo o conteúdo editável do site fica neste arquivo.
 // Itens que dependem do Raniery estão marcados com TODO [CONFIRMAR] ou TODO [FORNECER].
 
-export interface Case {
+export interface FocusArea {
   title: string;
-  context: string;
-  // omitido quando o case está concluído
-  status?: string;
-  problem: string;
-  action: string;
-  result: string;
+  description: string;
+  icon: "costs" | "team" | "value" | "backlog";
 }
 
 export interface WorkStep {
@@ -50,7 +46,7 @@ export const contactEmail = "";
 
 export const navLinks = [
   { href: "#sobre", label: "Sobre" },
-  { href: "#cases", label: "Cases" },
+  { href: "#atuacao", label: "Atuação" },
   { href: "#como-trabalho", label: "Como trabalho" },
   { href: "#podcasts", label: "Podcasts" },
   { href: "#contato", label: "Contato" },
@@ -70,51 +66,27 @@ export const socialLinks = [
   { href: linkedinUrl, label: "LinkedIn" },
 ].filter((link) => link.href !== "");
 
-// Os três primeiros aparecem direto; os demais ficam atrás de "Ver mais cases".
-// Sem nomes de clientes, valores ou regras internas da ClickLaudos.
-export const cases: Case[] = [
+// Visão geral do trabalho atual, sem detalhar projetos, clientes ou números.
+export const focusAreas: FocusArea[] = [
   {
-    title: "Pré-laudo para o time técnico",
-    context: "Fluxo novo na plataforma web e no app.",
-    status: "Em implantação",
-    problem: "Não havia vínculo estruturado entre técnica, médico e produto, nem como medir a produtividade de cada técnica.",
-    action: "Desenhei o fluxo com a liderança de qualidade, com três caminhos de liberação do laudo e aprovação do médico pelo app.",
-    // TODO [CONFIRMAR publicação do número]: depois de confirmado, terminar a frase com
-    // "e fechei em cerca de 50 horas de desenvolvimento."
-    result: "Quando a estimativa mobile ficou cara, redesenhei o escopo reaproveitando telas existentes."
+    title: "Otimização de custos",
+    description: "Revisão dos custos de infraestrutura em cloud junto à diretoria e ao time técnico.",
+    icon: "costs"
   },
   {
-    title: "Regras de faturamento e relatório por competência",
-    context: "Regra única de cobrança entre as áreas.",
-    status: "Em implantação",
-    problem: "Edições de contrato alteravam valores de meses já fechados, e a franquia de comodato gerava cobrança de excedente indevida.",
-    action: "Conduzi a definição da regra com diretoria, Comercial, Suporte e Financeiro.",
-    result: "PRD aprovado e regra única de cobrança acordada entre todas as áreas."
+    title: "Gerenciamento de time",
+    description: "Alinhamento de prioridades e acompanhamento do time de desenvolvimento no dia a dia.",
+    icon: "team"
   },
   {
-    title: "Redução de custo de cloud",
-    context: "Otimização da infraestrutura no Azure.",
-    status: "Em andamento",
-    problem: "Custo de infraestrutura no Azure acima do necessário.",
-    action: "Coordenei com a diretoria e o time técnico a otimização dos recursos.",
-    // TODO [CONFIRMAR publicação do número]: depois de confirmado, trocar por
-    // "Consumo diário reduzido em cerca de 67% em dois meses."
-    result: "Consumo diário de infraestrutura reduzido."
+    title: "Entregas de valor para os clientes",
+    description: "Funcionalidades que resolvem dores reais da operação de clínicas e hospitais.",
+    icon: "value"
   },
   {
-    title: "Integração automática de exames de ECG em hospital",
-    context: "Fim da anexação manual de exames.",
-    status: "Em discovery",
-    problem: "Exames de ECG precisavam ser anexados manualmente pela equipe do hospital.",
-    action: "Discovery com a TI do hospital para um serviço que lê os PDFs dos aparelhos, vincula à prescrição e solicita o laudo automaticamente.",
-    result: "Escopo e regras de vínculo definidos com o cliente."
-  },
-  {
-    title: "Priorização do portfólio de projetos",
-    context: "Visão única das iniciativas para a diretoria.",
-    problem: "Cerca de cem iniciativas espalhadas, sem visão única.",
-    action: "Consolidei tudo em uma apresentação para a diretoria priorizar com MoSCoW.",
-    result: "Backlog estratégico priorizado pela liderança."
+    title: "Controle de backlog e capacity",
+    description: "Backlog priorizado e capacidade do time planejada a cada sprint.",
+    icon: "backlog"
   }
 ];
 
