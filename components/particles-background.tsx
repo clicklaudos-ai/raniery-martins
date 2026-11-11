@@ -14,6 +14,8 @@ interface Particle {
 const MAX_PARTICLES = 80;
 const LINK_DISTANCE = 100;
 
+// Preenche o elemento pai (o hero). A animação só roda enquanto o canvas está
+// visível na tela e fica desligada com prefers-reduced-motion.
 export function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
@@ -25,13 +27,14 @@ export function ParticlesBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const isDark = resolvedTheme !== 'light';
 
     let animationFrameId = 0;
     let particles: Particle[] = [];
     let mouseX = -9999;
     let mouseY = -9999;
+    let onScreen = false;
 
     const createParticles = () => {
       particles = [];
@@ -51,30 +54,28 @@ export function ParticlesBackground() {
       }
     };
 
-    const drawFrame = (move: boolean) => {
+    const drawFrame = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       particles.forEach((particle, i) => {
-        if (move) {
-          // Update position
-          particle.x += particle.vx;
-          particle.y += particle.vy;
+        // Update position
+        particle.x += particle.vx;
+        particle.y += particle.vy;
 
-          // Bounce off edges
-          if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
-          if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+        // Bounce off edges
+        if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+        if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
 
-          // Mouse interaction
-          const dx = mouseX - particle.x;
-          const dy = mouseY - particle.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
+        // Mouse interaction
+        const mdx = mouseX - particle.x;
+        const mdy = mouseY - particle.y;
+        const mouseDistance = Math.sqrt(mdx * mdx + mdy * mdy);
 
-          if (distance < 100) {
-            const angle = Math.atan2(dy, dx);
-            const force = (100 - distance) / 100;
-            particle.vx -= Math.cos(angle) * force * 0.02;
-            particle.vy -= Math.sin(angle) * force * 0.02;
-          }
+        if (mouseDistance < 100) {
+          const angle = Math.atan2(mdy, mdx);
+          const force = (100 - mouseDistance) / 100;
+          particle.vx -= Math.cos(angle) * force * 0.02;
+          particle.vy -= Math.sin(angle) * force * 0.02;
         }
 
         // Draw particle
@@ -104,18 +105,8 @@ export function ParticlesBackground() {
     };
 
     const loop = () => {
-      drawFrame(true);
+      drawFrame();
       animationFrameId = requestAnimationFrame(loop);
-    };
-
-    const start = () => {
-      if (reducedMotion) {
-        drawFrame(false);
-        return;
-      }
-      if (animationFrameId === 0 && !document.hidden) {
-        animationFrameId = requestAnimationFrame(loop);
-      }
     };
 
     const stop = () => {
@@ -123,33 +114,56 @@ export function ParticlesBackground() {
       animationFrameId = 0;
     };
 
+    // Liga ou desliga conforme visibilidade do hero, da aba e a preferência de movimento
+    const sync = () => {
+      if (motionQuery.matches) {
+        stop();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        return;
+      }
+      const shouldRun = onScreen && !document.hidden;
+      if (shouldRun && animationFrameId === 0) {
+        animationFrameId = requestAnimationFrame(loop);
+      } else if (!shouldRun) {
+        stop();
+      }
+    };
+
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (canvas.width === width && canvas.height === height) return;
+      canvas.width = width;
+      canvas.height = height;
       createParticles();
-      if (reducedMotion) drawFrame(false);
     };
 
     const handleMouseMove = (event: MouseEvent) => {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
+      const rect = canvas.getBoundingClientRect();
+      mouseX = event.clientX - rect.left;
+      mouseY = event.clientY - rect.top;
     };
 
-    const handleVisibility = () => {
-      document.hidden ? stop() : start();
-    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      sync();
+    });
+    const resizeObserver = new ResizeObserver(resizeCanvas);
 
-    window.addEventListener('resize', resizeCanvas);
+    visibilityObserver.observe(canvas);
+    resizeObserver.observe(canvas);
     window.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('visibilitychange', handleVisibility);
+    document.addEventListener('visibilitychange', sync);
+    motionQuery.addEventListener('change', sync);
 
     resizeCanvas();
-    start();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      visibilityObserver.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('visibilitychange', handleVisibility);
+      document.removeEventListener('visibilitychange', sync);
+      motionQuery.removeEventListener('change', sync);
       stop();
     };
   }, [resolvedTheme]);
@@ -158,8 +172,7 @@ export function ParticlesBackground() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: 0 }}
+      className="absolute inset-0 h-full w-full pointer-events-none"
     />
   );
 }

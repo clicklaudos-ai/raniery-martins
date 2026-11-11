@@ -1,89 +1,8 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { Reveal } from "@/components/reveal";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { cn } from "@/lib/utils";
-import { projects, type Project } from "@/lib/data";
-
-function ProjectGallery({ project }: { project: Project }) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    if (!api) return;
-    const onSelect = () => setCurrent(api.selectedScrollSnap());
-    onSelect();
-    api.on("select", onSelect);
-    return () => {
-      api.off("select", onSelect);
-    };
-  }, [api]);
-
-  return (
-    <div className="space-y-3">
-      <Carousel
-        setApi={setApi}
-        opts={{ loop: true }}
-        aria-label={`Imagens do projeto ${project.title}`}
-        className="rounded-xl overflow-hidden border border-border bg-muted"
-      >
-        <CarouselContent className="ml-0">
-          {project.images.map((image, imgIndex) => (
-            <CarouselItem key={image} className="pl-0">
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={image}
-                  alt={`${project.title} — imagem ${imgIndex + 1} de ${project.images.length}`}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-contain"
-                />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        {project.images.length > 1 && (
-          <>
-            <CarouselPrevious aria-label="Imagem anterior" className="left-3 h-10 w-10" />
-            <CarouselNext aria-label="Próxima imagem" className="right-3 h-10 w-10" />
-          </>
-        )}
-      </Carousel>
-
-      {project.images.length > 1 && (
-        <div className="flex gap-3">
-          {project.images.map((image, imgIndex) => (
-            <button
-              key={image}
-              type="button"
-              onClick={() => api?.scrollTo(imgIndex)}
-              aria-label={`Ver imagem ${imgIndex + 1}`}
-              aria-current={current === imgIndex}
-              className={cn(
-                "relative h-16 w-20 sm:w-24 shrink-0 rounded-lg overflow-hidden border-2 bg-muted transition-opacity",
-                current === imgIndex
-                  ? "border-primary opacity-100"
-                  : "border-transparent opacity-60 hover:opacity-100"
-              )}
-            >
-              <Image src={image} alt="" fill sizes="6rem" className="object-cover" />
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
+import { projects } from "@/lib/data";
 
 export function Projects() {
   return (
@@ -136,9 +55,14 @@ export function Projects() {
                   </div>
                 </div>
 
-                <div className="w-full lg:w-1/2">
-                  <ProjectGallery project={project} />
-                </div>
+                {project.image && (
+                  <div className="w-full lg:w-1/2 rounded-xl overflow-hidden border border-border bg-muted">
+                    <ResponsiveImage
+                      image={project.image}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                    />
+                  </div>
+                )}
               </article>
             </Reveal>
           ))}

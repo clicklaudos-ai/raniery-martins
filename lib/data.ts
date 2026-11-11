@@ -1,7 +1,9 @@
+import type { ResponsiveImageSource } from "@/components/responsive-image";
+
 export interface Project {
   title: string;
   description: string;
-  images: string[];
+  image?: ResponsiveImageSource;
   tags: string[];
   liveUrl?: string;
 }
@@ -11,7 +13,7 @@ export interface Podcast {
   host: string;
   description: string;
   date?: string;
-  image: string;
+  image: ResponsiveImageSource;
   url: string;
 }
 
@@ -44,7 +46,7 @@ export const podcasts: Podcast[] = [
     // TODO [CONFIRMAR descrição]: texto neutro baseado só no título do episódio.
     description: "Conversa sobre negócios e tecnologia.",
     date: "15 de março de 2024",
-    image: "/images/podcast1.png",
+    image: { src: "/images/opt/podcast1", width: 960, height: 533, alt: "" },
     url: "https://www.youtube.com/watch?v=ykMN5I_4qm0&t=873s"
   },
   {
@@ -55,7 +57,7 @@ export const podcasts: Podcast[] = [
     // TODO [CONFIRMAR data]: a data original era "28 de fevereiro de 2024", mas o tema
     // só ganhou destaque em 2025. A data fica oculta até ser confirmada.
     date: undefined,
-    image: "/images/podcast2.png",
+    image: { src: "/images/opt/podcast2", width: 960, height: 533, alt: "" },
     url: "https://www.youtube.com/watch?v=ke9xqmKSVEs&t=1381s"
   },
   {
@@ -64,7 +66,7 @@ export const podcasts: Podcast[] = [
     // TODO [CONFIRMAR descrição]: texto neutro baseado só no título do episódio.
     description: "Conversa sobre a revolução da IA, suas soluções e problemáticas.",
     date: "10 de janeiro de 2024",
-    image: "/images/podcast3.png",
+    image: { src: "/images/opt/podcast3", width: 960, height: 471, alt: "" },
     url: "https://www.youtube.com/watch?v=gMS4qJ86dJA&t=149s"
   }
 ];
@@ -77,12 +79,12 @@ export const projects: Project[] = [
     description: "Portais de notícias da TV Band Maranhão e da Difusora News, com carregamento rápido, layout responsivo e publicação ágil de conteúdo.",
     tags: ["HTML5", "CSS", "JavaScript", "WordPress"],
     liveUrl: "https://difusoranews.com/",
-    images: [
-      "/images/Bandcelular.png",
-      "/images/bandnotebook.png",
-      "/images/difusoracelular.png",
-      "/images/difusoranotebook.png"
-    ]
+    image: {
+      src: "/images/opt/difusora",
+      width: 960,
+      height: 720,
+      alt: "Página inicial do portal Difusora News aberta em um notebook sobre uma mesa de escritório"
+    }
   },
   {
     title: "SO1L: inteligência artificial nativa da RA1Z",
@@ -92,19 +94,23 @@ export const projects: Project[] = [
     // mantidas; ajustar se a stack real for outra.
     tags: ["Python", "JavaScript", "Mistral"],
     liveUrl: "https://so1l.com",
-    images: [
-      "/images/so1l.png",
-      "/images/so1lcelular.png"
-    ]
+    image: {
+      src: "/images/opt/so1l",
+      width: 960,
+      height: 458,
+      alt: "Página inicial da SO1L com o título \"A nova IA para: Vendas\" sobre fundo escuro"
+    }
   },
   {
     title: "Site do ecossistema RA1Z",
     description: "Site de apresentação do ecossistema RA1Z, com o portfólio de produtos e soluções.",
     tags: ["HTML", "Tailwind CSS", "TypeScript", "WordPress"],
     liveUrl: "http://ra1z.org/",
-    images: [
-      "/images/raiz.png",
-      "/images/ra1zcelular.png"
-    ]
+    image: {
+      src: "/images/opt/ra1z",
+      width: 960,
+      height: 453,
+      alt: "Página inicial do site RA1Z com o título \"Um ecossistema completo de inovação tecnológica\" em tons de roxo"
+    }
   }
 ];

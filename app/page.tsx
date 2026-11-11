@@ -1,4 +1,3 @@
-import { ParticlesBackground } from "@/components/particles-background";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/sections/hero";
@@ -16,7 +15,6 @@ export default function Home() {
       >
         Pular para o conteúdo
       </a>
-      <ParticlesBackground />
       <SiteHeader />
       <main id="conteudo">
         <Hero />

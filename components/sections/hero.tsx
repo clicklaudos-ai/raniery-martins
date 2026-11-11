@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
+import { ParticlesBackground } from "@/components/particles-background";
 import { Reveal } from "@/components/reveal";
 import { whatsappUrl } from "@/lib/data";
 
@@ -8,6 +9,7 @@ export function Hero() {
       id="inicio"
       className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden px-4 pt-16"
     >
+      <ParticlesBackground />
       <Reveal className="relative z-10 text-center space-y-6">
         <h1 className="font-bold">
           <span className="block text-5xl sm:text-6xl md:text-7xl">Raniery Martins</span>

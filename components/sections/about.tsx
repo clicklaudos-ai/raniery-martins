@@ -11,7 +11,7 @@ export function About() {
             <div className="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-sm rounded-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 p-1">
               <div className="relative h-full w-full rounded-full overflow-hidden">
                 <Image
-                  src="/profile.jpg"
+                  src="/images/opt/profile-768.webp"
                   alt="Foto de Raniery Martins"
                   fill
                   sizes="(min-width: 640px) 24rem, 16rem"

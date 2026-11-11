@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Mic, Play } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { ResponsiveImage } from "@/components/responsive-image";
 import { podcasts } from "@/lib/data";
 
 export function Podcasts() {
@@ -27,12 +27,10 @@ export function Podcasts() {
                 className="group flex h-full flex-col bg-card border border-border rounded-xl overflow-hidden shadow-lg hover:shadow-xl hover:-translate-y-1 transition-[transform,box-shadow] duration-300"
               >
                 <div className="relative aspect-video">
-                  <Image
-                    src={podcast.image}
-                    alt=""
-                    fill
+                  <ResponsiveImage
+                    image={podcast.image}
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
+                    className="absolute inset-0 h-full object-cover"
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition-colors">
                     <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-black">
