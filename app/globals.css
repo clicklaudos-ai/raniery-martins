@@ -89,6 +89,26 @@
   }
 }
 
+/* Entrada das seções (components/reveal.tsx). Só esconde quando há JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @keyframes gradient {
   0% {
     background-position: 0% 50%;

@@ -1,16 +1,14 @@
 import { ArrowRight, ChevronDown, MessageCircle } from "lucide-react";
 import { ParticlesBackground } from "@/components/particles-background";
-import { Reveal } from "@/components/reveal";
-import { whatsappUrl } from "@/lib/data";
 
 export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden px-4 pt-16"
+      className="relative min-h-screen min-h-[100svh] flex items-center justify-center overflow-hidden px-4 pt-16 pb-20"
     >
       <ParticlesBackground />
-      <Reveal className="relative z-10 text-center space-y-6">
+      <div className="relative z-10 text-center space-y-6">
         <h1 className="font-bold">
           <span className="block text-5xl sm:text-6xl md:text-7xl">Raniery Martins</span>
           <span className="sr-only"> — </span>
@@ -34,26 +32,24 @@ export function Hero() {
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
           >
             Ver projetos
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </a>
           <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contato"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 border border-border bg-background/60 backdrop-blur-sm rounded-full font-semibold hover:bg-primary/10 transition-colors"
           >
-            <MessageCircle className="w-5 h-5" />
-            Entrar em contato
+            <MessageCircle className="w-5 h-5" aria-hidden="true" />
+            Falar comigo
           </a>
         </div>
-      </Reveal>
+      </div>
 
       <a
         href="#sobre"
         aria-label="Rolar para a seção Sobre"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 p-2 rounded-full text-muted-foreground hover:text-foreground motion-safe:animate-bounce"
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground motion-safe:animate-bounce"
       >
-        <ChevronDown className="w-8 h-8" />
+        <ChevronDown className="w-8 h-8" aria-hidden="true" />
       </a>
     </section>
   );

@@ -6,15 +6,15 @@ import { projects } from "@/lib/data";
 
 export function Projects() {
   return (
-    <section id="projetos" className="relative z-10 scroll-mt-16 py-20 md:py-28">
+    <section id="projetos" className="relative z-10 scroll-mt-16 py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4">
         <Reveal>
-          <h2 className="text-3xl md:text-5xl font-bold text-center mb-16 md:mb-24">
+          <h2 className="text-3xl md:text-5xl font-bold text-center mb-10 md:mb-12">
             Projetos em Destaque
           </h2>
         </Reveal>
 
-        <div className="space-y-20 md:space-y-32">
+        <div className="space-y-16 md:space-y-20">
           {projects.map((project, index) => (
             <Reveal key={project.title}>
               <article

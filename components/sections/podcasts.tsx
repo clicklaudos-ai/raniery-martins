@@ -5,9 +5,9 @@ import { podcasts } from "@/lib/data";
 
 export function Podcasts() {
   return (
-    <section id="podcasts" className="relative z-10 scroll-mt-16 py-20 md:py-28 bg-muted">
+    <section id="podcasts" className="relative z-10 scroll-mt-16 py-12 md:py-16 bg-muted">
       <div className="max-w-7xl mx-auto px-4">
-        <Reveal className="text-center mb-12 md:mb-16">
+        <Reveal className="text-center mb-10 md:mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 inline-flex items-center gap-3">
             <Mic className="w-8 h-8 shrink-0" />
             Participações em Podcasts
@@ -19,7 +19,7 @@ export function Podcasts() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {podcasts.map((podcast, index) => (
-            <Reveal key={podcast.title} delay={index * 0.1} className="h-full">
+            <Reveal key={podcast.title} className="h-full">
               <a
                 href={podcast.url}
                 target="_blank"

@@ -7,6 +7,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/lib/data";
 
+// Altura fixa de 4rem (h-16); as seções usam scroll-mt-16 para as âncoras
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -30,17 +31,20 @@ export function SiteHeader() {
       )}
     >
       <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-4">
-        <a href="#inicio" className="text-lg font-bold tracking-tight">
+        <a
+          href="#inicio"
+          className="inline-flex min-h-[2.75rem] items-center text-lg font-bold tracking-tight"
+        >
           Raniery Martins
         </a>
 
         <div className="flex items-center gap-2">
-          <nav aria-label="Principal" className="hidden md:flex items-center gap-1 mr-2">
+          <nav aria-label="Principal" className="hidden lg:flex items-center gap-1 mr-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-4 py-2 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors"
+                className="inline-flex min-h-[2.75rem] items-center px-4 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors"
               >
                 {link.label}
               </a>
@@ -52,9 +56,9 @@ export function SiteHeader() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               aria-label="Abrir menu"
-              className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
+              className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 hover:bg-primary/20 transition-colors"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </SheetTrigger>
             <SheetContent side="right" aria-describedby={undefined}>
               <SheetTitle>Menu</SheetTitle>

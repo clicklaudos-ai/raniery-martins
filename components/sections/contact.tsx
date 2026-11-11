@@ -10,7 +10,7 @@ const socialIcons = {
 
 export function Contact() {
   return (
-    <section id="contato" className="relative z-10 scroll-mt-16 py-20 md:py-28">
+    <section id="contato" className="relative z-10 scroll-mt-16 py-12 md:py-16">
       <Reveal className="max-w-7xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold mb-6">Vamos Trabalhar Juntos</h2>
         <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
