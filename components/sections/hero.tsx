@@ -28,10 +28,10 @@ export function Hero() {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <a
-            href="#projetos"
+            href="#cases"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-colors"
           >
-            Ver projetos
+            Ver cases
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </a>
           <a

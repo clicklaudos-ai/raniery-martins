@@ -6,7 +6,7 @@ export function About() {
   return (
     <section id="sobre" className="relative z-10 scroll-mt-16 py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <Reveal className="order-first lg:order-last">
             <div className="relative mx-auto aspect-square w-full max-w-[16rem] sm:max-w-sm rounded-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 p-1">
               <div className="relative h-full w-full rounded-full overflow-hidden">
@@ -28,19 +28,19 @@ export function About() {
             </Reveal>
             <Reveal>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-                Product Owner na ClickLaudos com experiência em planejamento e entrega de produtos digitais de laudos médicos. Atuando com visão estratégica, priorização de backlog e definição de requisitos, conecto times de engenharia, UX e negócios para soluções que impactam positivamente a jornada clínica. Formado em Análise e Desenvolvimento de Sistemas e com background em tecnologia, foco em entregar resultados mensuráveis e aderentes ao compliance do setor de saúde.
+                Sou Product Owner na ClickLaudos, plataforma de laudos médicos a distância usada por clínicas, hospitais e médicos. Faço a ponte entre diretoria, operação e desenvolvimento: conduzo o discovery, escrevo PRDs e User Stories com critérios em Gherkin e valido cada entrega no ambiente antes de ir ao cliente. Venho de Análise e Desenvolvimento de Sistemas, então converso com o time técnico na mesma língua e ainda construo ferramentas quando o problema pede.
               </p>
             </Reveal>
             <Reveal className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="p-6 rounded-xl bg-card border border-border">
-                <Target className="w-8 h-8 mb-4 text-primary" />
+                <Target className="w-8 h-8 mb-4 text-primary" aria-hidden="true" />
                 <h3 className="text-xl font-semibold mb-2">Gestão de Produto</h3>
                 <p className="text-muted-foreground">
                   Direção de roadmap e priorização de backlog para soluções de saúde digital
                 </p>
               </div>
               <div className="p-6 rounded-xl bg-card border border-border">
-                <ShieldCheck className="w-8 h-8 mb-4 text-primary" />
+                <ShieldCheck className="w-8 h-8 mb-4 text-primary" aria-hidden="true" />
                 <h3 className="text-xl font-semibold mb-2">Inovação e Compliance</h3>
                 <p className="text-muted-foreground">
                   Alinhamento de produto às normas regulatórias e melhores práticas de mercado

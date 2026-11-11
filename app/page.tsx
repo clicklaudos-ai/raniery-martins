@@ -2,6 +2,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
+import { Cases } from "@/components/sections/cases";
+import { HowIWork } from "@/components/sections/how-i-work";
 import { Projects } from "@/components/sections/projects";
 import { Podcasts } from "@/components/sections/podcasts";
 import { Contact } from "@/components/sections/contact";
@@ -19,6 +21,8 @@ export default function Home() {
       <main id="conteudo">
         <Hero />
         <About />
+        <Cases />
+        <HowIWork />
         <Projects />
         <Podcasts />
         <Contact />
